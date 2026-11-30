@@ -1,6 +1,6 @@
 // Talks to the Flask API + centralized MongoDB backend (see
 // ppd_project/api/app.py). Prediction runs server-side via POST /predict.
-export const API_BASE = 'http://31.97.114.143';
+export const API_BASE = 'http://72.61.148.172';
 
 export type QuestionType = 'numeric' | 'ordinal' | 'binary' | 'nominal';
 export type QuestionSchema = {

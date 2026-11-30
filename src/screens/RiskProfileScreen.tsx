@@ -8,6 +8,7 @@ import QuestionFlow from '../components/QuestionFlow';
 import { Api, AppSchema } from '../services/api';
 import { Storage } from '../services/storage';
 import { RiskProfile, RiskProfileAnswers } from '../services/riskProfile';
+import { visibleQuestions } from '../services/skippedQuestions';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'RiskProfile'>;
 
@@ -59,7 +60,7 @@ export default function RiskProfileScreen({ navigation }: Props) {
 
   return (
     <QuestionFlow
-      questions={schema.profile}
+      questions={visibleQuestions(schema.profile)}
       initialAnswers={existing ?? undefined}
       submitLabel="Save profile"
       submitting={saving}

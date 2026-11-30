@@ -43,15 +43,21 @@ export const darkColors: ThemeColors = {
 export function bandColor(band: string, colors: ThemeColors = lightColors): string {
   switch (band) {
     case 'Happy':
+    case 'Low':
       return colors.success;
     case 'OK':
+    case 'Low-Medium':
       return colors.accent;
     case 'Sad':
+    case 'Medium':
       return colors.warning;
     case 'Tearful':
+    case 'Medium-High':
       return colors.deepOrange;
     case 'Extreme':
     case 'Extreme - consult immediately':
+    case 'High':
+    case 'High - consult immediately':
       return colors.critical;
     default:
       return colors.danger;
@@ -65,15 +71,21 @@ export function bandColor(band: string, colors: ThemeColors = lightColors): stri
 export function politeBand(band: string): string {
   switch (band) {
     case 'Happy':
+    case 'Low':
       return 'Feeling good';
     case 'OK':
+    case 'Low-Medium':
       return 'Doing okay';
     case 'Sad':
+    case 'Medium':
       return 'Feeling low';
     case 'Tearful':
+    case 'Medium-High':
       return 'Feeling overwhelmed';
     case 'Extreme':
     case 'Extreme - consult immediately':
+    case 'High':
+    case 'High - consult immediately':
       return 'Could use some extra support';
     default:
       return band;

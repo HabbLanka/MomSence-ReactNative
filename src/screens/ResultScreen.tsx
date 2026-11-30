@@ -77,8 +77,16 @@ export default function ResultScreen({ route, navigation }: Props) {
     }
   };
 
-  const tips = result.risk_band === 'Sad' ? SAD_TIPS : result.risk_band === 'Tearful' ? TEARFUL_TIPS : null;
-  const isExtreme = result.risk_band.startsWith('Extreme');
+  // Accepts both band vocabularies: the original Happy/OK/Sad/Tearful/Extreme
+  // names and the newer Low/Low-Medium/Medium/Medium-High/High names.
+  const band = result.risk_band;
+  const tips =
+    band === 'Sad' || band === 'Medium'
+      ? SAD_TIPS
+      : band === 'Tearful' || band === 'Medium-High'
+        ? TEARFUL_TIPS
+        : null;
+  const isExtreme = band.startsWith('Extreme') || band.startsWith('High');
 
   return (
     <ScreenContainer>

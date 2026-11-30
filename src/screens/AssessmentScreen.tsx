@@ -12,6 +12,7 @@ import QuestionFlow from '../components/QuestionFlow';
 import { Api, ApiError, AppSchema } from '../services/api';
 import { Storage } from '../services/storage';
 import { RiskProfile, RiskProfileAnswers } from '../services/riskProfile';
+import { SKIPPED_QUESTION_DEFAULTS } from '../services/skippedQuestions';
 
 type Props = CompositeScreenProps<
   BottomTabScreenProps<MainTabParamList, 'CheckIn'>,
@@ -49,7 +50,8 @@ export default function AssessmentScreen({ navigation }: Props) {
     setSubmitting(true);
     setSubmitError(null);
     try {
-      const result = await Api.predict({ ...profile, ...answers });
+      // Defaults first, so a real stored answer (from an older profile) wins.
+      const result = await Api.predict({ ...SKIPPED_QUESTION_DEFAULTS, ...profile, ...answers });
       navigation.getParent()?.navigate('Result', { result });
     } catch (e) {
       setSubmitError(
